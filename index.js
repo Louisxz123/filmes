@@ -14,7 +14,7 @@ app.get("/", (request, response) => {
 })
 
 app.get("/all-films", (request, response) => {
-    const selectCommand = "SELECT * FROM filmes_LuizAkemi"
+    const selectCommand = "SELECT * FROM filmes_LuizF"
 
     sql.query(selectCommand, (error, titulo) => {
         if(error) {
@@ -29,7 +29,7 @@ app.get("/all-films", (request, response) => {
 app.post("/create-film", (request, response) => {
     const {titulo, genero, duracao, classificacao} = request.body
 
-    const insertCommand = "INSERT INTO filmes_LuizAkemi(titulo, genero, duracao, classificacao) VALUES (?, ?, ?, ?)"
+    const insertCommand = "INSERT INTO filmes_LuizF(titulo, genero, duracao, classificacao) VALUES (?, ?, ?, ?)"
 
     sql.query(insertCommand, [titulo, genero, duracao, classificacao], (error) => {
         if(error) {
@@ -46,7 +46,7 @@ app.post("/create-film", (request, response) => {
 app.delete("/delete-film/:id", (request,response)=> {
     const {id} = request.params
 
-    const deleteCommand = "DELETE FROM filmes_LuizAkemi WHERE id = ?"
+    const deleteCommand = "DELETE FROM filmes_LuizF WHERE id = ?"
 
     sql.query(deleteCommand, [id], (error) => {
         if(error) {
@@ -68,11 +68,11 @@ app.put("/update-film/:id", (request, response) => {
     let valores
     
     if(titulo && genero && duracao && classificacao) {
-    updateCommand = "UPDATE filmes_LuizAkemi SET titulo = ?, genero = ?, duracao = ?, classificacao = ? WHERE id = ?"
+    updateCommand = "UPDATE filmes_LuizF SET titulo = ?, genero = ?, duracao = ?, classificacao = ? WHERE id = ?"
     valores = [titulo, genero, duracao, classificacao, id]
 
      } else if(titulo && genero && duracao) {
-        updateCommand = "UPDATE filmes_LuizAkemi SET titulo = ?, genero = ?, duracao = ? WHERE id = ?"
+        updateCommand = "UPDATE filmes_LuizF SET titulo = ?, genero = ?, duracao = ? WHERE id = ?"
         valores = [titulo, genero, duracao, id]
         } else {
         return response.status(400).json({ error: "Envie pelo menos titulo, genero, duracao e faixa etaria" })
