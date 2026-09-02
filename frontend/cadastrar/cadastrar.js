@@ -1,8 +1,8 @@
 async function cadastrarFilme() {
-    const title = document.getElementById("titulo")
-    const gender = document.getElementById("genero")
-    const ageLimit = document.getElementById("classificacao")
-    const duration = document.getElementById("duracao")
+    const title = document.getElementById("title")
+    const gender = document.getElementById("gender")
+    const ageLimit = document.getElementById("ageLimit")
+    const duration = document.getElementById("duration")
 
     if (title.value === "" || gender.value === "" || ageLimit.value === "" || duration.value === "") {
         alert("Preencha todos os campos!")
