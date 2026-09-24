@@ -1,32 +1,30 @@
-async function cadastrarFilme() {
-    const title = document.getElementById("title")
-    const gender = document.getElementById("gender")
-    const ageLimit = document.getElementById("ageLimit")
-    const duration = document.getElementById("duration")
+const form = document.getElementById("film-form")
+const message = document.querySelector(".form-message")
 
-    if (title.value === "" || gender.value === "" || ageLimit.value === "" || duration.value === "") {
-        alert("Preencha todos os campos!")
-        return  
-    }
+form.addEventListener("submit", async (event) => {
+    event.preventDefault()
+    const submitButton = form.querySelector("button")
+    submitButton.disabled = true
+    message.textContent = ""
 
     const filme = {
-        titulo: title.value,
-        genero: gender.value,
-        classificacao: ageLimit.valueAsNumber,
-        duracao: duration.valueAsNumber
+        titulo: document.getElementById("title").value.trim(),
+        genero: document.getElementById("gender").value.trim(),
+        classificacao: document.getElementById("ageLimit").valueAsNumber,
+        duracao: document.getElementById("duration").valueAsNumber
     }
 
-    const resposta = await fetch("http://localhost:3000/create-film", {
-        method: "POST",
-        headers: {
-            "Content-type": "application/json"
-        },
-        body: JSON.stringify(filme)
-    })
-
-    const mensagem = await resposta.json()
-
-    alert(mensagem.message)
-
-    window.location.href = "../index.html"
-}
+    try {
+        const resposta = await fetch("http://localhost:3000/create-film", {
+            method: "POST",
+            headers: { "Content-type": "application/json" },
+            body: JSON.stringify(filme)
+        })
+        const dados = await resposta.json()
+        if (!resposta.ok) throw new Error(dados.error || "Não foi possível cadastrar o filme.")
+        window.location.href = "../index.html"
+    } catch (error) {
+        message.textContent = error.message
+        submitButton.disabled = false
+    }
+})
