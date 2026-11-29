@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000"
+const API_URL = "https://filmes-vjl7.vercel.app/"
 const filmsContainer = document.querySelector(".filmes")
 const filmCount = document.querySelector(".film-count")
 

@@ -1,4 +1,4 @@
-const API_URL = "https://filmes-vjl7.vercel.app"
+const API_URL = "https://filmes-vjl7.vercel.app/"
 const form = document.getElementById("film-form")
 const message = document.querySelector(".form-message")
 const filmId = new URLSearchParams(window.location.search).get("id")
