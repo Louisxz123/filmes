@@ -1,12 +1,12 @@
-GET http://localhost:3000/
+GET https://filmes-vjl7.vercel.app/
 
 ###
 
-GET http://localhost:3000/all-films
+GET https://filmes-vjl7.vercel.app/all-films
 
 ###
 
-POST http://localhost:3000/create-film
+POST https://filmes-vjl7.vercel.app/create-film
 Content-Type: application/json
 
 {
@@ -18,11 +18,11 @@ Content-Type: application/json
 
 ###
 
-DELETE http://localhost:3000/delete-film/15
+DELETE https://filmes-vjl7.vercel.app/delete-film/15
 
 ###
 
-PUT http://localhost:3000/update-film/2
+PUT https://filmes-vjl7.vercel.app/update-film/2
 Content-Type: application/json
 
 {
