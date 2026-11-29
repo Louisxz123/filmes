@@ -3,7 +3,14 @@ import mysql2 from "mysql2"
 import cors from "cors"
 
 const app = express()
-app.use(cors())
+
+const cors = require('cors');
+
+app.use(cors({
+  origin: 'https://filmes-frontend.vercel.app',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
 app.use(express.json())
 
