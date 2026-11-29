@@ -15,7 +15,7 @@ form.addEventListener("submit", async (event) => {
     }
 
     try {
-        const resposta = await fetch("http://localhost:3000/create-film", {
+        const resposta = await fetch("https://filmes-vjl7.vercel.app/create-film", {
             method: "POST",
             headers: { "Content-type": "application/json" },
             body: JSON.stringify(filme)
